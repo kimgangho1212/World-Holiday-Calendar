@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "flag-icons/css/flag-icons.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0f172a;
+  --secondary-foreground: #f8fafc;
+  --holiday: #dc2626;
+  --holiday-bg: #fee2e2;
+  --substitute: #b45309; /* #F59E0B 계열 – 텍스트 대비 확보용 진한 톤 */
+  --substitute-bg: #fef3c7;
+  --substitute-accent: #f59e0b;
+  --temporary: #7c3aed;
+  --temporary-bg: #ede9fe;
+  --observance: #15803d;
+  --observance-bg: #dcfce7;
+  --saturday: #2563eb;
+  --sunday: #dc2626;
+  --workday: #334155;
+  --workday-bg: #e2e8f0;
+  --ring: #2563eb;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --card: #111a2e;
+  --card-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --border: #253247;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --holiday: #f87171;
+  --holiday-bg: #3f1515;
+  --substitute: #fbbf24;
+  --substitute-bg: #3a2a0a;
+  --substitute-accent: #f59e0b;
+  --temporary: #c4b5fd;
+  --temporary-bg: #2e1f5e;
+  --observance: #4ade80;
+  --observance-bg: #0f3320;
+  --saturday: #60a5fa;
+  --sunday: #f87171;
+  --workday: #cbd5e1;
+  --workday-bg: #334155;
+  --ring: #60a5fa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-holiday: var(--holiday);
+  --color-holiday-bg: var(--holiday-bg);
+  --color-substitute: var(--substitute);
+  --color-substitute-bg: var(--substitute-bg);
+  --color-substitute-accent: var(--substitute-accent);
+  --color-temporary: var(--temporary);
+  --color-temporary-bg: var(--temporary-bg);
+  --color-observance: var(--observance);
+  --color-observance-bg: var(--observance-bg);
+  --color-saturday: var(--saturday);
+  --color-sunday: var(--sunday);
+  --color-workday: var(--workday);
+  --color-workday-bg: var(--workday-bg);
+  --color-ring: var(--ring);
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans Thai", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, nav, footer, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .print-break { break-inside: avoid; }
+  @page { size: A4 landscape; margin: 10mm; }
+}

@@ -1,0 +1,3 @@
+-- 국가 기본 데이터는 스크립트로 생성: npm run db:seed-sql > supabase/seed.generated.sql
+-- 관리자 지정 (가입 후 본인 user id 로 실행):
+-- update public.profiles set role = 'admin' where user_id = '<YOUR-USER-UUID>';
