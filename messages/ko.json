@@ -457,5 +457,17 @@
     "adSlot": "광고 영역 (광고 서비스 미연결)",
     "lastUpdated": "데이터 생성 시각",
     "retryShort": "다시 시도"
+  },
+  "travel": {
+    "title": "추천 여행지",
+    "golden": "이 연휴에 가기 좋은 곳",
+    "domestic": "국내",
+    "flight": "비행 약 {hours}시간",
+    "bestMonths": "가기 좋은 달",
+    "countryTitle": "{country} 대표 여행지",
+    "noData": "이 나라의 여행지 정보는 아직 준비 중이에요.",
+    "none": "이 기간에 어울리는 추천 여행지가 없어요.",
+    "disclaimer": "참고용 추천이에요. 비행시간은 직선거리로 어림한 값이에요. 날씨, 항공편, 외교부 여행경보는 출발 전에 꼭 확인하세요.",
+    "seeHolidays": "공휴일 보기"
   }
 }
