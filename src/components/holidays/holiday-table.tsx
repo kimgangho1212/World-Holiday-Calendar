@@ -20,7 +20,7 @@ export function HolidayTable({ holidays, longBreaks, showObservancesDefault = fa
     <div>
       <div className="mb-2 flex gap-1 text-sm" role="tablist">
         {(['dayoff', 'all'] as const).map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={cn('rounded-md px-2 py-1', filter === f ? 'bg-secondary text-secondary-foreground' : 'hover:bg-muted')}>
+          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={cn('rounded-lg px-3 py-1.5 font-medium transition-colors', filter === f ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
             {f === 'dayoff' ? t('table.filterDayOff') : t('table.filterObservance')}
           </button>
         ))}

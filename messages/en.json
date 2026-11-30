@@ -107,7 +107,8 @@
     "expected": "Projected (dashed)",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
-    "weekStart": "Week starts"
+    "weekStart": "Week starts",
+    "daysOff": "{count, plural, one {# day off} other {# days off}}"
   },
   "table": {
     "title": "Holidays in {year}",

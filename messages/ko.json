@@ -107,7 +107,8 @@
     "expected": "예상 공휴일(점선)",
     "prevMonth": "이전 달",
     "nextMonth": "다음 달",
-    "weekStart": "주 시작"
+    "weekStart": "주 시작",
+    "daysOff": "휴일 {count}일"
   },
   "table": {
     "title": "{year}년 공휴일 목록",

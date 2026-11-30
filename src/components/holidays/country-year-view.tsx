@@ -40,7 +40,7 @@ export async function CountryYearView({ country, year, region = null, title }: {
             <AnnualCalendar year={year} holidays={result.holidays} weekend={country.weekend} today={today} weekStartsOn={country.weekStart} />
           </section>
           <section>
-            <h2 className="mb-3 text-lg font-semibold">{t('table.title', { year })}</h2>
+            <h2 className="mb-3 text-lg font-bold tracking-tight sm:text-xl">{t('table.title', { year })}</h2>
             <HolidayTable holidays={result.holidays} longBreaks={stats.longBreaks} />
           </section>
           <UnresolvedList result={result} />

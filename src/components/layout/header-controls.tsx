@@ -19,7 +19,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       <span className="sr-only">{t('language')}</span>
       <select
         aria-label={t('language')}
-        className={`h-8 rounded-md border border-border bg-card px-1 text-sm ${compact ? 'max-w-24' : ''}`}
+        className={`h-9 rounded-lg border border-border bg-card px-1.5 text-sm ${compact ? 'max-w-24' : ''}`}
         value={locale}
         disabled={pending}
         onChange={(e) => {
@@ -51,7 +51,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-card hover:bg-muted"
+      className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card transition-colors hover:bg-muted"
       onClick={() => setTheme(order[(order.indexOf(current) + 1) % order.length])}
       aria-label={`${t('theme')}: ${t(current)}`}
       title={`${t('theme')}: ${t(current)}`}

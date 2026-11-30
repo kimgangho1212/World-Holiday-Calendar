@@ -5,8 +5,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
+  --background: #f6f8fc;
   --foreground: #0f172a;
+  --shadow-color: 222 47% 11%;
+  --brand-from: #2563eb;
+  --brand-via: #1d4ed8;
+  --brand-to: #172554;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --muted: #f1f5f9;
@@ -35,6 +39,10 @@
 .dark {
   --background: #0b1220;
   --foreground: #e2e8f0;
+  --shadow-color: 0 0% 0%;
+  --brand-from: #1d4ed8;
+  --brand-via: #1e3a8a;
+  --brand-to: #0b1220;
   --card: #111a2e;
   --card-foreground: #e2e8f0;
   --muted: #1e293b;
@@ -95,9 +103,28 @@ html {
 
 body {
   background: var(--background);
+  -webkit-tap-highlight-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans);
   font-feature-settings: "tnum";
+}
+
+/* 한국어는 어절 단위로 줄바꿈 ("확인하세\n요" 방지) */
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+
+/* Tailwind 4 는 버튼 커서를 기본으로 바꾸지 않음 */
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]), select, summary { cursor: pointer; }
+
+@utility shadow-soft {
+  box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 2px 8px -2px hsl(var(--shadow-color) / 0.06);
+}
+@utility shadow-lift {
+  box-shadow: 0 2px 4px hsl(var(--shadow-color) / 0.05), 0 12px 24px -8px hsl(var(--shadow-color) / 0.14);
+}
+@utility interactive-card {
+  transition: border-color 160ms ease, box-shadow 200ms ease, transform 200ms ease;
+  &:hover { border-color: color-mix(in oklab, var(--primary) 45%, var(--border)); transform: translateY(-1px); box-shadow: 0 2px 4px hsl(var(--shadow-color) / 0.05), 0 12px 24px -8px hsl(var(--shadow-color) / 0.14); }
 }
 
 :focus-visible {

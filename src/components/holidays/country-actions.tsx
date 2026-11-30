@@ -49,7 +49,7 @@ export function CountryActions({ code, year, region, title, kakaoKey }: { code: 
     document.head.appendChild(s);
   };
 
-  const item = 'flex items-center gap-2 rounded-md px-2 py-2 text-sm outline-none hover:bg-muted focus:bg-muted';
+  const item = 'flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none hover:bg-muted focus:bg-muted';
   return (
     <div className="no-print flex flex-wrap items-center gap-2">
       <Button variant={fav ? 'default' : 'outline'} size="sm" onClick={() => toggle(code)} aria-pressed={fav}>
@@ -60,10 +60,10 @@ export function CountryActions({ code, year, region, title, kakaoKey }: { code: 
       {kakaoKey && <Button variant="outline" size="sm" onClick={kakao}>{t('kakao')}</Button>}
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
-          <Button variant="outline" size="sm"><Download /> {t('download')}</Button>
+          <Button size="sm"><Download /> {t('download')}</Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
-          <DropdownMenu.Content align="end" sideOffset={6} className="z-50 w-64 rounded-lg border border-border bg-card p-1 shadow-lg">
+          <DropdownMenu.Content align="end" sideOffset={6} className="z-50 w-64 rounded-xl border border-border bg-card p-1.5 shadow-lift">
             <DropdownMenu.Item asChild><a className={item} href={exportUrl('csv')}><FileText className="size-4" /> {t('csv')}</a></DropdownMenu.Item>
             <DropdownMenu.Item asChild><a className={item} href={exportUrl('xlsx')}><FileSpreadsheet className="size-4" /> {t('excel')}</a></DropdownMenu.Item>
             <DropdownMenu.Item asChild><a className={item} href={exportUrl('ics')}><CalendarPlus className="size-4" /> {t('ics')}</a></DropdownMenu.Item>

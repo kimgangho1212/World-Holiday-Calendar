@@ -32,7 +32,7 @@ export function YearNavigator({ year, min, max, current, basePath, query = '' }:
         title={label}
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
-        className={cn('inline-flex h-8 items-center gap-1 rounded-md border border-border bg-card px-2 text-xs hover:bg-muted', disabled && 'pointer-events-none opacity-40')}
+        className={cn('inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground', disabled && 'pointer-events-none opacity-35')}
       >
         {Icon ? <Icon className="size-4 rtl:rotate-180" /> : null}
         <span className={Icon ? 'hidden sm:inline' : ''}>{label}</span>
@@ -42,16 +42,18 @@ export function YearNavigator({ year, min, max, current, basePath, query = '' }:
   const decades = Array.from({ length: Math.floor((max - min) / 10) + 1 }, (_, i) => min + i * 10);
   return (
     <div className="no-print flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-1.5">
-        {jump(-100, t('prev100'))}
-        {jump(-10, t('prev10'), ChevronsLeft)}
-        {jump(-1, t('prev'), ChevronLeft)}
-        <span className="px-2 text-xl font-bold tabular-nums" aria-live="polite">{t('yearSuffix', { year })}</span>
-        {jump(1, t('next'), ChevronRight)}
-        {jump(10, t('next10'), ChevronsRight)}
-        {jump(100, t('next100'))}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="inline-flex max-w-full items-center gap-0.5 rounded-xl border border-border bg-card p-1 shadow-soft">
+          <span className="hidden sm:contents">{jump(-100, t('prev100'))}</span>
+          {jump(-10, t('prev10'), ChevronsLeft)}
+          {jump(-1, t('prev'), ChevronLeft)}
+          <span className="mx-1 rounded-lg bg-muted px-3 py-1 text-lg font-extrabold tracking-tight tabular-nums sm:text-xl" aria-live="polite">{t('yearSuffix', { year })}</span>
+          {jump(1, t('next'), ChevronRight)}
+          {jump(10, t('next10'), ChevronsRight)}
+          <span className="hidden sm:contents">{jump(100, t('next100'))}</span>
+        </div>
         {year !== current && (
-          <Link href={href(current)} className="inline-flex h-8 items-center gap-1 rounded-md bg-primary px-2 text-xs text-primary-foreground">
+          <Link href={href(current)} className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground shadow-soft">
             <RotateCcw className="size-3.5" /> {t('thisYear')}
           </Link>
         )}
@@ -68,13 +70,13 @@ export function YearNavigator({ year, min, max, current, basePath, query = '' }:
           }}
         >
           <label className="sr-only" htmlFor="year-input">{t('input')}</label>
-          <input id="year-input" type="number" inputMode="numeric" min={min} max={max} value={input} onChange={(e) => setInput(e.target.value)} className="h-8 w-24 rounded-md border border-border bg-card px-2 text-sm" aria-describedby="year-range" aria-invalid={error} />
-          <button type="submit" className="h-8 rounded-md border border-border bg-card px-2 text-xs hover:bg-muted">{t('go')}</button>
+          <input id="year-input" type="number" inputMode="numeric" min={min} max={max} value={input} onChange={(e) => setInput(e.target.value)} className="h-9 w-24 rounded-lg border border-border bg-card px-2.5 text-sm tabular-nums" aria-describedby="year-range" aria-invalid={error} />
+          <button type="submit" className="h-9 rounded-lg border border-border bg-card px-3 text-xs font-medium transition-colors hover:bg-muted">{t('go')}</button>
         </form>
         <label className="sr-only" htmlFor="year-select">{t('select')}</label>
         <select
           id="year-select"
-          className="h-8 rounded-md border border-border bg-card px-2 text-sm"
+          className="h-9 rounded-lg border border-border bg-card px-2 text-sm tabular-nums"
           value={Math.floor((year - min) / 10) * 10 + min}
           onChange={(e) => router.push(href(Number(e.target.value)))}
           aria-label={t('select')}
