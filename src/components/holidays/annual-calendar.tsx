@@ -39,8 +39,13 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
     const grid = monthGrid(year, m, weekStartsOn);
     const monthHolidays = holidays.filter((h) => h.date?.slice(5, 7) === String(m).padStart(2, '0'));
     return (
-      <section className="print-break rounded-xl border border-border bg-card p-3" aria-label={monthName(locale, m)}>
-        <h3 className="mb-2 text-sm font-semibold">{monthName(locale, m)}</h3>
+      <section className={cn('print-break surface h-full p-4', !large && 'lift')} aria-label={monthName(locale, m)}>
+        <h3 className="mb-3 flex items-center justify-between text-sm font-bold">
+          {monthName(locale, m)}
+          {monthHolidays.some((h) => h.isDayOff) && (
+            <span className="rounded-full bg-holiday-bg px-2 py-0.5 text-[11px] font-semibold text-holiday">{monthHolidays.filter((h) => h.isDayOff).length}</span>
+          )}
+        </h3>
         <table className="w-full table-fixed border-collapse text-center text-xs" role="grid">
           <thead>
             <tr>
@@ -70,12 +75,12 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
                         aria-label={`${formatMonthDay(locale, d)}${label ? ` — ${label}` : ''}`}
                         className={cn(
                           'relative flex w-full flex-col items-center rounded-md border border-transparent',
-                          large ? 'min-h-20 p-1 text-sm' : 'h-7 justify-center',
+                          large ? 'min-h-20 p-1.5 text-sm' : 'h-8 justify-center',
                           s.cell,
                           s.dashed && 'border-dashed border-current',
-                          d === today && 'ring-2 ring-primary',
+                          d === today && 'bg-primary-soft ring-2 ring-primary',
                           hl.has(d) && 'outline outline-2 outline-substitute-accent',
-                          clickable ? 'cursor-pointer hover:brightness-95' : 'cursor-default',
+                          clickable ? 'cursor-pointer transition-[filter,transform] duration-150 hover:scale-105 hover:brightness-95' : 'cursor-default',
                         )}
                       >
                         <span className={cn(s.text, d === today && 'font-bold')}>{Number(d.slice(8))}</span>
@@ -92,10 +97,10 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
           </tbody>
         </table>
         {!large && monthHolidays.length > 0 && (
-          <ul className="mt-2 space-y-0.5 text-[11px] leading-snug">
+          <ul className="mt-3 space-y-1 border-t border-border pt-2 text-xs leading-snug">
             {monthHolidays.slice(0, 6).map((h) => (
               <li key={h.id}>
-                <button type="button" onClick={() => setSelected(h)} className="flex w-full gap-1 text-start hover:underline">
+                <button type="button" onClick={() => setSelected(h)} className="flex w-full gap-1 rounded px-1 py-0.5 text-start transition-colors hover:bg-muted">
                   <span className="w-10 shrink-0 text-muted-foreground">{formatDate(locale, h.date!, { day: 'numeric' })}</span>
                   <span className={cn('truncate', h.isWorkdayOverride ? 'text-workday' : h.isDayOff ? 'text-holiday' : 'text-observance')}>{holidayName(h, locale)}</span>
                 </button>
@@ -111,9 +116,9 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
   return (
     <div>
       <div className="no-print mb-3 flex flex-wrap items-center gap-2">
-        <div role="tablist" className="inline-flex rounded-lg border border-border bg-card p-0.5">
+        <div role="tablist" className="inline-flex rounded-full border border-border bg-muted p-1">
           {(['year', 'month'] as const).map((v) => (
-            <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={cn('rounded-md px-3 py-1 text-sm', view === v ? 'bg-primary text-primary-foreground' : 'hover:bg-muted')}>
+            <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={cn('min-h-9 rounded-full px-4 text-sm font-medium transition-colors duration-200', view === v ? 'bg-card text-primary shadow-soft' : 'text-muted-foreground hover:text-foreground')}>
               {v === 'year' ? t('annual') : t('monthly')}
             </button>
           ))}
@@ -130,7 +135,7 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
         {view === 'year' && (
           <div className="inline-flex flex-wrap gap-1" aria-label={t('monthly')}>
             {Array.from({ length: 12 }, (_, i) => (
-              <button key={i} onClick={() => { setMonth(i + 1); setView('month'); }} className="rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted">
+              <button key={i} onClick={() => { setMonth(i + 1); setView('month'); }} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary">
                 {monthName(locale, i + 1, 'short')}
               </button>
             ))}
@@ -164,7 +169,7 @@ export function Legend() {
     ['border border-dashed border-foreground', t('expected')],
   ];
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" aria-label={t('legend')}>
+    <div className="surface mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-xs" aria-label={t('legend')}>
       <span className="font-semibold">{t('legend')}</span>
       {items.map(([cls, label]) => (
         <span key={label} className="inline-flex items-center gap-1.5">

@@ -5,13 +5,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
+  --background: #f5f7fb;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: #e2e8f0;
+  --muted: #eef2f8;
+  --muted-foreground: #4b5a70;
+  --border: #e3e8f0;
+  --accent: #c2410c; /* 강조(주황) – 흰 배경 대비 5.2:1 */
+  --accent-bg: #fff1e6;
+  --primary-soft: #e8efff;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+  --shadow-lg: 0 18px 40px -12px rgb(30 58 138 / 0.25);
   --primary: #2563eb;
   --primary-foreground: #ffffff;
   --secondary: #0f172a;
@@ -33,13 +39,19 @@
 }
 
 .dark {
-  --background: #0b1220;
+  --background: #0a1020;
   --foreground: #e2e8f0;
   --card: #111a2e;
   --card-foreground: #e2e8f0;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --border: #253247;
+  --muted: #1a2438;
+  --muted-foreground: #9aa8bd;
+  --border: #243149;
+  --accent: #fb923c;
+  --accent-bg: #3a1e0c;
+  --primary-soft: #172554;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 18px 40px -12px rgb(0 0 0 / 0.6);
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
   --secondary: #e2e8f0;
@@ -86,6 +98,12 @@
   --color-workday: var(--workday);
   --color-workday-bg: var(--workday-bg);
   --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-primary-soft: var(--primary-soft);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
   --font-sans: "Pretendard Variable", Pretendard, "Noto Sans", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans Thai", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -105,6 +123,59 @@ body {
   outline-offset: 2px;
 }
 
+button:not(:disabled), [role="button"], select, summary { cursor: pointer; }
+
+/* 카드 공통: 부드러운 그림자 + 호버 시 살짝 떠오름 */
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.lift {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+}
+
+/* 히어로: 오로라 그라디언트 */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 10% 10%, #3b82f6 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, #7c3aed 0%, transparent 60%),
+    radial-gradient(60% 80% at 70% 100%, #0ea5e9 0%, transparent 60%),
+    linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 55%, #312e81 100%);
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+}
+.aurora::before { background: #38bdf8; top: -10rem; inset-inline-end: -6rem; }
+.aurora::after { background: #f472b6; bottom: -14rem; inset-inline-start: 20%; opacity: 0.25; animation-delay: -7s; }
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3rem, 2rem, 0) scale(1.12); }
+}
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -112,6 +183,7 @@ body {
 @media print {
   header, nav, footer, .no-print { display: none !important; }
   body { background: #fff; color: #000; }
+  .surface, .lift { box-shadow: none !important; transform: none !important; }
   .print-break { break-inside: avoid; }
   @page { size: A4 landscape; margin: 10mm; }
 }

@@ -18,9 +18,9 @@ export function HolidayTable({ holidays, longBreaks, showObservancesDefault = fa
   const breakOf = (d: string) => longBreaks.find((b) => b.start <= d && d <= b.end);
   return (
     <div>
-      <div className="mb-2 flex gap-1 text-sm" role="tablist">
+      <div className="mb-3 flex flex-wrap gap-1.5 text-sm" role="tablist">
         {(['dayoff', 'all'] as const).map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={cn('rounded-md px-2 py-1', filter === f ? 'bg-secondary text-secondary-foreground' : 'hover:bg-muted')}>
+          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={cn('min-h-9 rounded-full px-3.5 font-medium transition-colors duration-200', filter === f ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
             {f === 'dayoff' ? t('table.filterDayOff') : t('table.filterObservance')}
           </button>
         ))}

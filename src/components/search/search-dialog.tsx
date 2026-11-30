@@ -10,7 +10,7 @@ export function SearchDialog() {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground hover:bg-muted" aria-label={t('search.open')}>
+      <DialogTrigger className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-muted px-3 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary" aria-label={t('search.open')}>
         <Search className="size-4" />
         <span className="hidden xl:inline">{t('search.open')}</span>
       </DialogTrigger>

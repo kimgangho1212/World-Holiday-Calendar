@@ -8,11 +8,11 @@ export async function DataNotices({ result }: { result: HolidayYearResult }) {
   return (
     <div className="space-y-2">
       {result.coverage === 'none' ? (
-        <p className="flex gap-2 rounded-lg border border-border bg-muted p-3 text-sm"><Info className="size-4 shrink-0" /> {t('notice.noData')}</p>
+        <p className="flex gap-2 rounded-xl border border-border bg-muted p-3.5 text-sm"><Info className="size-4 shrink-0" /> {t('notice.noData')}</p>
       ) : result.isProjection ? (
-        <p role="note" className="flex gap-2 rounded-lg border border-dashed border-substitute-accent bg-substitute-bg p-3 text-sm text-substitute"><AlertTriangle className="size-4 shrink-0" /> {t('notice.projection')}</p>
+        <p role="note" className="flex gap-2 rounded-xl border border-dashed border-substitute-accent bg-substitute-bg p-3.5 text-sm text-substitute"><AlertTriangle className="size-4 shrink-0" /> {t('notice.projection')}</p>
       ) : (
-        <p className="flex gap-2 rounded-lg border border-border bg-observance-bg p-3 text-sm text-observance"><BadgeCheck className="size-4 shrink-0" /> {t('notice.official')}</p>
+        <p className="flex items-center gap-2 rounded-xl border border-observance/20 bg-observance-bg p-3.5 text-sm font-medium text-observance"><BadgeCheck className="size-4 shrink-0" /> {t('notice.official')}</p>
       )}
       {result.warnings.includes('api_failed_using_cache') && <p className="text-xs text-muted-foreground">{t('notice.apiCache')}</p>}
       {result.warnings.includes('substitute_partial') && <p className="text-xs text-muted-foreground">{t('notice.substitutePartial')}</p>}
@@ -25,7 +25,7 @@ export async function UnresolvedList({ result }: { result: HolidayYearResult }) 
   const locale = await getLocale();
   if (result.unresolved.length === 0) return null;
   return (
-    <section className="rounded-xl border border-dashed border-border bg-card p-4">
+    <section className="surface border-dashed p-5">
       <h2 className="font-semibold">{t('notice.unresolvedTitle')}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t('notice.unresolvedDesc')}</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">

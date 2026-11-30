@@ -10,7 +10,7 @@ export function MoreMenu({ year }: { year: number }) {
   const items = navItems(year).filter((i) => !(PRIMARY_KEYS as readonly string[]).includes(i.key));
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">
+      <DropdownMenu.Trigger className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-primary-soft hover:text-primary">
         {t('more')} <ChevronDown className="size-4" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

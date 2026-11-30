@@ -12,7 +12,7 @@ export function MobileMenu({ year, authLink }: { year: number; authLink: { href:
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card lg:hidden" aria-label={t('menu')}>
+      <DialogTrigger className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card lg:hidden" aria-label={t('menu')}>
         <Menu className="size-5" />
       </DialogTrigger>
       <DialogContent side="right" closeLabel={t('close')} aria-describedby={undefined}>
