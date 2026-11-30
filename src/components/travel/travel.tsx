@@ -27,7 +27,7 @@ export async function GoldenTravelPicks({ picks, locale, year }: { picks: Travel
                 <Link
                   href={`/holidays/${spot.country.toLowerCase()}/${year}#travel`}
                   title={blurb}
-                  className="flex h-full items-start gap-2 rounded-lg border border-border bg-background px-2.5 py-2 text-xs transition-colors hover:border-primary"
+                  className="flex h-full items-start gap-2 rounded-xl border border-border bg-background px-2.5 py-2 text-xs transition-colors hover:border-primary"
                 >
                   <Flag code={spot.country} className="mt-0.5 shrink-0" />
                   <span className="min-w-0">
@@ -58,7 +58,7 @@ export async function CountryTravel({ code, locale }: { code: string; locale: st
         <Plane className="size-5 text-primary" aria-hidden /> {t('countryTitle', { country: name })}
       </h2>
       {spots.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border bg-card p-4 text-sm text-muted-foreground">{t('noData')}</p>
+        <p className="rounded-2xl border border-dashed border-border bg-card p-4 text-sm text-muted-foreground">{t('noData')}</p>
       ) : (
         <>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -66,7 +66,7 @@ export async function CountryTravel({ code, locale }: { code: string; locale: st
               const { name: spotName, blurb } = spotText(s, locale);
               const months = [...s.months].sort((a, b) => a - b);
               return (
-                <li key={s.id} className="flex flex-col rounded-xl border border-border bg-card p-4">
+                <li key={s.id} className="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-soft">
                   <h3 className="font-semibold">{spotName}</h3>
                   <p className="mt-1 flex-1 text-sm text-muted-foreground">{blurb}</p>
                   <p className="mt-3 text-xs">
