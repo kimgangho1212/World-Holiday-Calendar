@@ -53,7 +53,10 @@
     "koreaSection": "South Korea public holidays {year}",
     "quickLinks": "Quick links",
     "todayWorld": "Countries with a holiday today",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "statCountries": "{count} countries & regions",
+    "statLanguages": "{count} languages",
+    "statYears": "{count}-year calendar"
   },
   "year": {
     "label": "Year",

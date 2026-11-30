@@ -66,7 +66,7 @@ export function CountrySearch({ autoFocus = false, size = 'default', onNavigate,
         }}
       >
         <label htmlFor={`${listId}-input`} className="sr-only">{t('search.open')}</label>
-        <div className={cn('flex items-center gap-2 rounded-lg border border-border bg-card px-3 shadow-sm focus-within:ring-2 focus-within:ring-primary', size === 'lg' ? 'h-14' : 'h-10')}>
+        <div className={cn('flex items-center gap-2 border border-border bg-card px-3 shadow-soft focus-within:ring-2 focus-within:ring-primary', size === 'lg' ? 'h-14 rounded-2xl ps-4 pe-2 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.45)]' : 'h-10 rounded-xl')}>
           <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
           <input
             id={`${listId}-input`}
@@ -95,13 +95,13 @@ export function CountrySearch({ autoFocus = false, size = 'default', onNavigate,
               <X className="size-4" />
             </button>
           )}
-          <button type="submit" className={cn('shrink-0 whitespace-nowrap rounded-md bg-primary px-3 font-medium text-primary-foreground', size === 'lg' ? 'h-10' : 'h-7 text-sm')}>
+          <button type="submit" className={cn('shrink-0 whitespace-nowrap bg-primary px-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90', size === 'lg' ? 'h-10 rounded-xl px-5' : 'h-7 rounded-lg text-sm')}>
             {t('search.button')}
           </button>
         </div>
       </form>
       {open && (
-        <div className="absolute inset-x-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-border bg-card shadow-lg">
+        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-border bg-card shadow-lift">
           {!index && <p className="p-3 text-sm text-muted-foreground">{t('common.loading')}</p>}
           {index && debounced && hits.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t('search.noResults')}</p>}
           {index && (

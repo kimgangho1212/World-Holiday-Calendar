@@ -53,7 +53,10 @@
     "koreaSection": "{year}년 대한민국 공휴일",
     "quickLinks": "바로가기",
     "todayWorld": "오늘 공휴일인 국가",
-    "viewAll": "전체 보기"
+    "viewAll": "전체 보기",
+    "statCountries": "{count}개 국가·지역",
+    "statLanguages": "{count}개 언어",
+    "statYears": "{count}년 달력"
   },
   "year": {
     "label": "연도",

@@ -5,47 +5,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  /* Global Atlas 디자인 토큰 — 밤하늘 남색(ink) + 아틀라스 블루 + 청록 포인트 */
+  --background: #f4f6fb;
+  --foreground: #0b1530;
   --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: #e2e8f0;
-  --primary: #2563eb;
+  --card-foreground: #0b1530;
+  --muted: #eef2f8;
+  --muted-foreground: #4a5672;
+  --border: #e0e6f0;
+  --primary: #1f4fe0;
   --primary-foreground: #ffffff;
-  --secondary: #0f172a;
-  --secondary-foreground: #f8fafc;
-  --holiday: #dc2626;
-  --holiday-bg: #fee2e2;
+  --secondary: #0b1530;
+  --secondary-foreground: #f4f6fb;
+  --accent: #0d9488;
+  --accent-soft: #ccfbf1;
+  --ink: #060d24;
+  --ink-2: #0d1d4a;
+  --holiday: #d9263b;
+  --holiday-bg: #ffe4e8;
   --substitute: #b45309; /* #F59E0B 계열 – 텍스트 대비 확보용 진한 톤 */
   --substitute-bg: #fef3c7;
   --substitute-accent: #f59e0b;
   --temporary: #7c3aed;
   --temporary-bg: #ede9fe;
-  --observance: #15803d;
-  --observance-bg: #dcfce7;
-  --saturday: #2563eb;
-  --sunday: #dc2626;
+  --observance: #0f7a4a;
+  --observance-bg: #d8f5e6;
+  --saturday: #1f4fe0;
+  --sunday: #d9263b;
   --workday: #334155;
   --workday-bg: #e2e8f0;
-  --ring: #2563eb;
+  --ring: #1f4fe0;
+  --shadow-soft: 0 1px 2px rgb(11 21 48 / 0.04), 0 4px 16px -4px rgb(11 21 48 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 21 48 / 0.05), 0 12px 32px -8px rgb(31 79 224 / 0.22);
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #e2e8f0;
-  --card: #111a2e;
-  --card-foreground: #e2e8f0;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --border: #253247;
-  --primary: #3b82f6;
-  --primary-foreground: #ffffff;
-  --secondary: #e2e8f0;
-  --secondary-foreground: #0f172a;
-  --holiday: #f87171;
-  --holiday-bg: #3f1515;
+  --background: #050a1a;
+  --foreground: #e6ebf5;
+  --card: #0c1430;
+  --card-foreground: #e6ebf5;
+  --muted: #141e3d;
+  --muted-foreground: #9aa8c7;
+  --border: #1f2b4d;
+  --primary: #6b93ff;
+  --primary-foreground: #050a1a;
+  --secondary: #e6ebf5;
+  --secondary-foreground: #0b1530;
+  --accent: #2dd4bf;
+  --accent-soft: #0b3b38;
+  --ink: #030716;
+  --ink-2: #0b1840;
+  --holiday: #ff7a8a;
+  --holiday-bg: #3d1420;
   --substitute: #fbbf24;
   --substitute-bg: #3a2a0a;
   --substitute-accent: #f59e0b;
@@ -53,11 +64,13 @@
   --temporary-bg: #2e1f5e;
   --observance: #4ade80;
   --observance-bg: #0f3320;
-  --saturday: #60a5fa;
-  --sunday: #f87171;
+  --saturday: #7ea2ff;
+  --sunday: #ff7a8a;
   --workday: #cbd5e1;
   --workday-bg: #334155;
-  --ring: #60a5fa;
+  --ring: #6b93ff;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -4px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px -8px rgb(107 147 255 / 0.25);
 }
 
 @theme inline {
@@ -86,15 +99,30 @@
   --color-workday: var(--workday);
   --color-workday-bg: var(--workday-bg);
   --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
   --font-sans: "Pretendard Variable", Pretendard, "Noto Sans", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans Thai", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* 모바일 하단 내비게이션·상단 헤더에 가려지지 않도록 스크롤 여백 확보 */
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 5rem;
+}
+
+@media (min-width: 64rem) {
+  html { scroll-padding-bottom: 0; }
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 70%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-feature-settings: "tnum";
@@ -103,6 +131,35 @@ body {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+:lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { word-break: keep-all; }
+
+/* 히어로: 밤하늘 지구 배경 */
+@utility bg-atlas {
+  background:
+    radial-gradient(900px 420px at 80% 0%, rgb(56 104 255 / 0.45), transparent 65%),
+    radial-gradient(700px 380px at 0% 100%, rgb(20 184 166 / 0.28), transparent 60%),
+    linear-gradient(160deg, var(--ink-2), var(--ink) 60%);
+}
+
+/* 은은한 위·경도 격자 */
+@utility bg-graticule {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

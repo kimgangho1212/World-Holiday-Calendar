@@ -22,13 +22,14 @@ export async function StatsCards({ stats, showNext }: { stats: YearStats; showNe
   ];
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         {cards.map(({ icon: Icon, label, value, sub }) => (
-          <div key={label} className="rounded-xl border border-border bg-card p-3">
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Icon className="size-4" aria-hidden /> {label}
+          <div key={label} className="rounded-2xl border border-border bg-card p-4 shadow-soft">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="size-4" aria-hidden /></span>
+              {label}
             </div>
-            <div className="mt-1 text-xl font-bold tabular-nums">{value}</div>
+            <div className="mt-2 text-2xl font-bold tracking-tight tabular-nums">{value}</div>
             {sub && <div className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">{sub}</div>}
           </div>
         ))}
