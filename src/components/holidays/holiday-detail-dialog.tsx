@@ -28,6 +28,7 @@ export function HolidayDetailDialog({ holiday, onClose }: { holiday: Holiday | n
         </DialogDescription>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <TypeBadge type={holiday.type} />
+          {holiday.isMainDay && <span className="rounded-full bg-holiday px-2 py-0.5 text-xs font-semibold text-white">{t('calendar.mainDay')}</span>}
           <StatusBadge status={holiday.status} />
           {!holiday.isNational && holiday.subdivisions && <span className="text-xs text-muted-foreground">{t('table.regional')}: {holiday.subdivisions.join(', ')}</span>}
         </div>

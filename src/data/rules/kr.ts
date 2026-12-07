@@ -31,6 +31,7 @@ export const KR_RULES: CountryRuleSet = {
     },
   },
   substituteName: (base) => ({ local: `대체공휴일(${base.local})`, en: `Substitute Holiday (${base.en})`, ko: `대체공휴일(${base.local})` }),
+  periodName: (base) => ({ local: `${base.local} 연휴`, en: `${base.en.replace(/ \(.*\)$/, '')} holiday`, ko: `${base.ko ?? base.local} 연휴` }),
   rules: [
     {
       id: 'kr-new-year', countryCode: 'KR', names: { local: '신정', en: "New Year's Day", ko: '신정' },

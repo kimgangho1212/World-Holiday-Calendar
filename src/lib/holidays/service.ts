@@ -6,6 +6,7 @@ import { koreaPublicDataProvider } from './providers/korea-public-data';
 import { nagerProvider } from './providers/nager-date';
 import { dateHolidaysProvider } from './providers/date-holidays-library';
 import { rulesProvider } from './providers/rules';
+import { markMainDays } from './main-day';
 import type { Holiday, HolidayProvider, HolidayYearResult, ProviderContext, ProviderResult } from './types';
 
 /**
@@ -98,7 +99,7 @@ export async function getHolidayYear(countryCode: string, year: number, subdivis
   }
 
   const merged = mergeResults(base, overlay);
-  let holidays = dedupe(merged.holidays).filter((h) => h.date);
+  let holidays = markMainDays(dedupe(merged.holidays).filter((h) => h.date), cc, year);
   if (subdivision) holidays = holidays.filter((h) => !h.subdivisions || h.subdivisions.some((s) => s === subdivision || s === `${cc}-${subdivision}`));
   holidays.sort((a, b) => (a.date! < b.date! ? -1 : a.date! > b.date! ? 1 : a.type === 'workday' ? 1 : -1));
   if (overlay) sources.push(overlay.source);

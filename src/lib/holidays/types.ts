@@ -61,6 +61,8 @@ export interface Holiday {
   isWorkdayOverride: boolean;
   /** 실제로 쉬는 날인지 (공휴일·대체·임시·조정휴무) */
   isDayOff: boolean;
+  /** 연휴 중 실제 명절·기념일 당일 (예: 음력 1/1 설날, 10/1 국경절) */
+  isMainDay?: boolean;
   status: HolidayStatus;
   calendar: CalendarSystem;
   ruleId?: string;
