@@ -13,12 +13,12 @@ export interface TravelPick {
   domestic: boolean;
 }
 
-export function spotsForCountry(code: string): TravelSpot[] {
-  return TRAVEL_SPOTS.filter((s) => s.country === code.toUpperCase());
+export function spotsForCountry(code: string, spots: TravelSpot[] = TRAVEL_SPOTS): TravelSpot[] {
+  return spots.filter((s) => s.country === code.toUpperCase());
 }
 
-export function hasTravelData(code: string): boolean {
-  return spotsForCountry(code).length > 0;
+export function hasTravelData(code: string, spots: TravelSpot[] = TRAVEL_SPOTS): boolean {
+  return spotsForCountry(code, spots).length > 0;
 }
 
 /** 표시용 이름·소개 (한국어 외 언어는 영어) */
@@ -64,12 +64,12 @@ export function middleMonth(start: ISODate, end: ISODate): number {
  * - 한 나라에서 하나씩, 최대 count개
  * 출발 국가 좌표가 없으면 빈 목록 (추측해서 보여주지 않음)
  */
-export function travelPicksFor(home: string, start: ISODate, end: ISODate, days: number, count = 3): TravelPick[] {
+export function travelPicksFor(home: string, start: ISODate, end: ISODate, days: number, count = 3, spots: TravelSpot[] = TRAVEL_SPOTS): TravelPick[] {
   const origin = COUNTRY_LATLNG[home.toUpperCase()];
   if (!origin) return [];
   const month = middleMonth(start, end);
   const { max, ideal } = distanceRangeFor(days);
-  const candidates = TRAVEL_SPOTS.filter((s) => s.months.includes(month))
+  const candidates = spots.filter((s) => s.months.includes(month))
     .map((spot) => {
       const domestic = spot.country === home.toUpperCase();
       const distanceKm = Math.round(haversineKm(origin, [spot.lat, spot.lng]));

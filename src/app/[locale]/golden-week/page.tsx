@@ -13,6 +13,7 @@ import { boolParam, intParam, one, weekdaysParam, yearParam } from '@/lib/params
 import { alternatesFor } from '@/lib/seo';
 import { travelPicksFor } from '@/lib/travel';
 import { GoldenTravelPicks } from '@/components/travel/travel';
+import { getTravelSpots } from '@/lib/content/travel';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/golden-week'>): Promise<Metadata> {
   const { locale } = await params;
@@ -25,6 +26,7 @@ export default async function GoldenWeekPage({ params, searchParams }: PageProps
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const travelSpots = await getTravelSpots();
   const submitted = one(sp, 'go') === '1';
   const country = getCountry(one(sp, 'c') ?? 'KR') ?? getCountry('KR')!;
   const year = yearParam(sp);
@@ -108,7 +110,7 @@ export default async function GoldenWeekPage({ params, searchParams }: PageProps
                 <dt className="text-muted-foreground">{t('golden.includedHolidays')}</dt>
                 <dd>{[...new Map(p.holidays.map((h) => [h.date + holidayName(h, locale), `${formatMonthDay(locale, h.date!)} ${holidayName(h, locale)}`])).values()].join(', ')}</dd>
               </dl>
-              <GoldenTravelPicks picks={travelPicksFor(country.code, p.start, p.end, p.length)} locale={locale} year={year} />
+              <GoldenTravelPicks picks={travelPicksFor(country.code, p.start, p.end, p.length, 3, travelSpots)} locale={locale} year={year} />
             </li>
           ))}
         </ol>

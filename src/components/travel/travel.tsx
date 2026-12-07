@@ -5,6 +5,7 @@ import { Flag } from '@/components/common/flag';
 import { countryName, getCountry } from '@/lib/countries';
 import { monthName } from '@/lib/format';
 import { spotText, spotsForCountry, type TravelPick } from '@/lib/travel';
+import { getTravelSpots } from '@/lib/content/travel';
 
 /** 황금연휴 카드 안: 그 기간에 맞는 추천 여행지 */
 export async function GoldenTravelPicks({ picks, locale, year }: { picks: TravelPick[]; locale: string; year: number }) {
@@ -50,7 +51,7 @@ export async function GoldenTravelPicks({ picks, locale, year }: { picks: Travel
 export async function CountryTravel({ code, locale }: { code: string; locale: string }) {
   const t = await getTranslations('travel');
   const c = getCountry(code)!;
-  const spots = spotsForCountry(code);
+  const spots = spotsForCountry(code, await getTravelSpots());
   const name = countryName(c, locale);
   return (
     <section id="travel" aria-labelledby="travel-heading" className="scroll-mt-20 space-y-3">

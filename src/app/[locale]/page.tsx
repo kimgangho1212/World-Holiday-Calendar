@@ -64,7 +64,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         <CountryYearView country={kr} year={year} title={t('home.koreaSection', { year })} />
       </section>
 
-      <AdUnit placement="content" />
+      <AdUnit placement="home" />
 
       <TodayPreview rows={rows} />
       <Link href="#main" className="sr-only">top</Link>

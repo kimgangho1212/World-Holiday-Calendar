@@ -7,6 +7,8 @@ import { nagerProvider } from './providers/nager-date';
 import { dateHolidaysProvider } from './providers/date-holidays-library';
 import { rulesProvider } from './providers/rules';
 import { markMainDays } from './main-day';
+import { getSiteContent } from '@/lib/content/store';
+import { applyHolidayEdits } from '@/lib/content/apply';
 import type { Holiday, HolidayProvider, HolidayYearResult, ProviderContext, ProviderResult } from './types';
 
 /**
@@ -64,7 +66,19 @@ function dedupe(list: Holiday[]): Holiday[] {
   });
 }
 
+/**
+ * 공휴일 조회 (관리자 페이지에서 고친 내용 적용).
+ * 계산 결과는 메모리 캐시에 두고, 관리자 수정은 매번 그 위에 덧입혀서 저장 즉시 반영되게 한다.
+ */
 export async function getHolidayYear(countryCode: string, year: number, subdivision: string | null = null, now = new Date()): Promise<HolidayYearResult> {
+  const raw = await getHolidayYearRaw(countryCode, year, subdivision, now);
+  const content = await getSiteContent();
+  const holidays = applyHolidayEdits(raw.holidays, content, raw.countryCode, year);
+  return holidays === raw.holidays ? raw : { ...raw, holidays };
+}
+
+/** 관리자 수정 전의 원래 계산 결과 (관리자 화면에서 비교·편집용) */
+export async function getHolidayYearRaw(countryCode: string, year: number, subdivision: string | null = null, now = new Date()): Promise<HolidayYearResult> {
   const cc = countryCode.toUpperCase();
   const key = `${cc}:${year}:${subdivision ?? ''}`;
   const hit = cache.get(key);

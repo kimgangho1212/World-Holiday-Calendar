@@ -8,7 +8,8 @@ import { Providers } from '@/components/providers';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { BottomNav } from '@/components/layout/bottom-nav';
-import { ADS_ENABLED, ADSENSE_CLIENT_ID, SITE_URL } from '@/lib/site';
+import { SITE_URL } from '@/lib/site';
+import { adsenseClient } from '@/lib/content/ads';
 import { AdSenseScript } from '@/components/ads/adsense-script';
 import { AdUnit } from '@/components/ads/ad-unit';
 import { alternatesFor } from '@/lib/seo';
@@ -31,6 +32,7 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'site' });
+  const adsClient = await adsenseClient();
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `${t('name')} | ${t('slogan')}`, template: `%s | ${t('name')}` },
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     alternates: alternatesFor(locale, '/'),
     icons: { icon: '/icon.svg' },
     // 애드센스 사이트 소유 확인용 메타 태그
-    ...(ADS_ENABLED ? { other: { 'google-adsense-account': ADSENSE_CLIENT_ID } } : {}),
+    ...(adsClient ? { other: { 'google-adsense-account': adsClient } } : {}),
   };
 }
 

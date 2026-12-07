@@ -30,6 +30,6 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // API, 정적 파일, Next 내부 경로, 메타데이터 파일 제외
-  matcher: ['/((?!api|auth|_next|_vercel|.*\\..*).*)'],
+  // API, 관리자 페이지(/admin, 언어 구분 없음), 정적 파일, Next 내부 경로, 메타데이터 파일 제외
+  matcher: ['/((?!api|auth|admin|_next|_vercel|.*\\..*).*)'],
 };

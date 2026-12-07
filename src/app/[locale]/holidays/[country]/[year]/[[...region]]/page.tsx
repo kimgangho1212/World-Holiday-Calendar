@@ -109,7 +109,7 @@ export default async function CountryYearPage({ params }: { params: Promise<Para
 
       <CountryTravel code={country.code} locale={locale} />
 
-      <AdUnit placement="content" />
+      <AdUnit placement="country" />
 
       {result.coverage !== 'none' && (
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

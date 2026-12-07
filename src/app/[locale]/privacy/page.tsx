@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { alternatesFor } from '@/lib/seo';
-import { PRIVACY, PRIVACY_EFFECTIVE_DATE, legalLang } from '@/data/legal';
+import { PRIVACY_EFFECTIVE_DATE, legalLang } from '@/data/legal';
+import { getPrivacyDoc } from '@/lib/content/legal';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/privacy'>): Promise<Metadata> {
   const { locale } = await params;
-  const doc = PRIVACY[legalLang(locale)];
+  const doc = await getPrivacyDoc(legalLang(locale));
   return { title: doc.title, description: doc.intro, alternates: alternatesFor(locale, '/privacy') };
 }
 
@@ -27,7 +28,7 @@ export default async function PrivacyPage({ params }: PageProps<'/[locale]/priva
   const { locale } = await params;
   setRequestLocale(locale);
   const lang = legalLang(locale);
-  const doc = PRIVACY[lang];
+  const doc = await getPrivacyDoc(lang);
   return (
     <article lang={lang} className="max-w-3xl space-y-6">
       <header>
@@ -36,11 +37,11 @@ export default async function PrivacyPage({ params }: PageProps<'/[locale]/priva
         <p className="mt-1 text-xs text-muted-foreground">{doc.effective}: <time dateTime={PRIVACY_EFFECTIVE_DATE}>{PRIVACY_EFFECTIVE_DATE}</time></p>
         {doc.otherLangNote && <p className="mt-1 text-xs text-muted-foreground">{doc.otherLangNote}</p>}
       </header>
-      {doc.sections.map((s) => (
-        <section key={s.title}>
+      {doc.sections.map((s, i) => (
+        <section key={i}>
           <h2 className="text-lg font-semibold">{s.title}</h2>
           <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
-            {s.body.map((b) => <li key={b}>{withLinks(b)}</li>)}
+            {s.body.map((b, i) => <li key={i}>{withLinks(b)}</li>)}
           </ul>
         </section>
       ))}
