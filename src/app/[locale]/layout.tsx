@@ -8,7 +8,9 @@ import { Providers } from '@/components/providers';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { BottomNav } from '@/components/layout/bottom-nav';
-import { SITE_URL } from '@/lib/site';
+import { ADS_ENABLED, ADSENSE_CLIENT_ID, SITE_URL } from '@/lib/site';
+import { AdSenseScript } from '@/components/ads/adsense-script';
+import { AdUnit } from '@/components/ads/ad-unit';
 import { alternatesFor } from '@/lib/seo';
 import '../globals.css';
 
@@ -38,6 +40,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     twitter: { card: 'summary_large_image' },
     alternates: alternatesFor(locale, '/'),
     icons: { icon: '/icon.svg' },
+    // 애드센스 사이트 소유 확인용 메타 태그
+    ...(ADS_ENABLED ? { other: { 'google-adsense-account': ADSENSE_CLIENT_ID } } : {}),
   };
 }
 
@@ -65,10 +69,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6">
               {children}
             </main>
+            <AdUnit placement="footer" className="max-w-7xl px-4" />
             <SiteFooter />
             <BottomNav />
           </Providers>
         </NextIntlClientProvider>
+        <AdSenseScript />
       </body>
     </html>
   );
