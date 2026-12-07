@@ -13,7 +13,8 @@
     "e2e": "playwright test --trace off",
     "data:countries": "node scripts/generate-countries.mjs",
     "data:map": "node scripts/generate-map.mjs",
-    "db:seed-sql": "node scripts/generate-seed-sql.mjs"
+    "db:seed-sql": "node scripts/generate-seed-sql.mjs",
+    "data:latlng": "node scripts/generate-latlng.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

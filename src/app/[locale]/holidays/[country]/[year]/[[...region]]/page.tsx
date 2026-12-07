@@ -12,6 +12,7 @@ import { getHolidayYear } from '@/lib/holidays/service';
 import { holidayName } from '@/lib/format';
 import { alternatesFor } from '@/lib/seo';
 import { INDEX_YEARS_AHEAD, INDEX_YEARS_BEHIND } from '@/lib/site';
+import { CountryTravel } from '@/components/travel/travel';
 
 // 1,000년 × 전체 국가 페이지를 빌드 시점에 만들지 않는다 → 요청 시 생성 후 ISR 캐시
 export const revalidate = 21600;
@@ -105,6 +106,8 @@ export default async function CountryYearPage({ params }: { params: Promise<Para
       </header>
 
       <CountryYearView country={country} year={year} region={region} title={title} />
+
+      <CountryTravel code={country.code} locale={locale} />
 
       <AdUnit placement="content" />
 

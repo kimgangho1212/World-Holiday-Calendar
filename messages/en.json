@@ -458,5 +458,17 @@
     "adSlot": "Ad slot (no ad service connected)",
     "lastUpdated": "Generated at",
     "retryShort": "Retry"
+  },
+  "travel": {
+    "title": "Travel ideas",
+    "golden": "Good places for this break",
+    "domestic": "Domestic",
+    "flight": "~{hours}h flight",
+    "bestMonths": "Best months",
+    "countryTitle": "Top destinations in {country}",
+    "noData": "Travel information for this country is not ready yet.",
+    "none": "No travel ideas match this period.",
+    "disclaimer": "Suggestions for reference only. Flight times are rough estimates from straight-line distance. Check weather, flights and official travel advisories before you go.",
+    "seeHolidays": "See holidays"
   }
 }
