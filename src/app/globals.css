@@ -172,3 +172,8 @@ body {
   .print-break { break-inside: avoid; }
   @page { size: A4 landscape; margin: 10mm; }
 }
+
+/* 애드센스가 채우지 못한 광고 칸은 '광고' 라벨과 함께 숨긴다 */
+aside:has(> ins.adsbygoogle[data-ad-status='unfilled']) {
+  display: none;
+}

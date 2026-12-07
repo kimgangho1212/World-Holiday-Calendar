@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Flag } from '@/components/common/flag';
 import { CountryYearView } from '@/components/holidays/country-year-view';
+import { AdUnit } from '@/components/ads/ad-unit';
 import { JsonLd, breadcrumbJsonLd, holidayListJsonLd } from '@/components/common/json-ld';
 import { COUNTRIES, countryName, getCountry, type Country } from '@/lib/countries';
 import { currentYear, isYearInRange } from '@/lib/calendar/year-range';
@@ -104,6 +105,8 @@ export default async function CountryYearPage({ params }: { params: Promise<Para
       </header>
 
       <CountryYearView country={country} year={year} region={region} title={title} />
+
+      <AdUnit placement="content" />
 
       {result.coverage !== 'none' && (
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -10,6 +10,7 @@ import { currentYear } from '@/lib/calendar/year-range';
 import { holidaysAroundTheWorld } from '@/lib/tools/today';
 import { navItems } from '@/components/layout/nav-items';
 import { JsonLd, websiteJsonLd } from '@/components/common/json-ld';
+import { AdUnit } from '@/components/ads/ad-unit';
 
 export const revalidate = 3600;
 
@@ -62,6 +63,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </div>
         <CountryYearView country={kr} year={year} title={t('home.koreaSection', { year })} />
       </section>
+
+      <AdUnit placement="content" />
 
       <TodayPreview rows={rows} />
       <Link href="#main" className="sr-only">top</Link>

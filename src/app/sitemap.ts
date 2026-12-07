@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cy = currentYear(now);
   const out: MetadataRoute.Sitemap = [
     entry('/', { changeFrequency: 'daily', priority: 1 }),
-    ...['/holidays', '/continents', '/compare', '/golden-week', '/business-days', '/today', '/calendar', '/about'].map((p) => entry(p, { changeFrequency: 'weekly', priority: 0.6 })),
+    ...['/holidays', '/continents', '/compare', '/golden-week', '/business-days', '/today', '/calendar', '/about', '/privacy', '/contact'].map((p) => entry(p, { changeFrequency: 'weekly', priority: 0.6 })),
     ...CONTINENTS.filter((c) => c !== 'antarctica').map((c) => entry(`/continents/${c}`, { changeFrequency: 'monthly', priority: 0.5 })),
   ];
   for (const c of COUNTRIES) {

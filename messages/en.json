@@ -7,7 +7,7 @@
     "sloganEn": "Explore Public Holidays Around the World",
     "description": "Search public holidays, substitute holidays and long weekends for every country for free. Officially confirmed dates are clearly separated from rule-based projections."
   },
-  "nav": {
+  "nav": {"privacy": "Privacy Policy", "contact": "Contact", 
     "home": "Home",
     "korea": "South Korea Holidays",
     "world": "World Holidays",
@@ -443,7 +443,7 @@
       "Sat"
     ]
   },
-  "common": {
+  "common": {"advertisement": "Advertisement", 
     "loading": "Loading…",
     "error": "Something went wrong.",
     "notFoundTitle": "Page not found",
