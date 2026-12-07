@@ -44,3 +44,6 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# 관리자 페이지 로컬 저장 (개발용)
+/.data/

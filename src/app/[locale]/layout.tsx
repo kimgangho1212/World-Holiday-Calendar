@@ -9,6 +9,9 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { BottomNav } from '@/components/layout/bottom-nav';
 import { SITE_URL } from '@/lib/site';
+import { adsenseClient } from '@/lib/content/ads';
+import { AdSenseScript } from '@/components/ads/adsense-script';
+import { AdUnit } from '@/components/ads/ad-unit';
 import { alternatesFor } from '@/lib/seo';
 import '../globals.css';
 
@@ -29,6 +32,7 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'site' });
+  const adsClient = await adsenseClient();
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `${t('name')} | ${t('slogan')}`, template: `%s | ${t('name')}` },
@@ -38,6 +42,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     twitter: { card: 'summary_large_image' },
     alternates: alternatesFor(locale, '/'),
     icons: { icon: '/icon.svg' },
+    // 애드센스 사이트 소유 확인용 메타 태그
+    ...(adsClient ? { other: { 'google-adsense-account': adsClient } } : {}),
   };
 }
 
@@ -65,10 +71,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6">
               {children}
             </main>
+            <AdUnit placement="footer" className="max-w-7xl px-4" />
             <SiteFooter />
             <BottomNav />
           </Providers>
         </NextIntlClientProvider>
+        <AdSenseScript />
       </body>
     </html>
   );

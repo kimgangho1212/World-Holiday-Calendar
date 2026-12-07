@@ -21,6 +21,8 @@ export async function SiteFooter() {
           <Link href="/about" className="hover:text-white">{t('nav.about')}</Link>
           <Link href="/holidays" className="hover:text-white">{t('nav.world')}</Link>
           <Link href="/today" className="hover:text-white">{t('nav.today')}</Link>
+          <Link href="/privacy" className="font-medium text-white/90 hover:text-white">{t('nav.privacy')}</Link>
+          <Link href="/contact" className="hover:text-white">{t('nav.contact')}</Link>
           <a href="https://date.nager.at" className="hover:text-white" rel="noopener noreferrer" target="_blank">Nager.Date</a>
           <a href="https://github.com/commenthol/date-holidays" className="hover:text-white" rel="noopener noreferrer" target="_blank">date-holidays</a>
         </div>

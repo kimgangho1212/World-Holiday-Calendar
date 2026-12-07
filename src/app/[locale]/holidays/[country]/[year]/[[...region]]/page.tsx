@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Flag } from '@/components/common/flag';
 import { CountryYearView } from '@/components/holidays/country-year-view';
+import { AdUnit } from '@/components/ads/ad-unit';
 import { JsonLd, breadcrumbJsonLd, holidayListJsonLd } from '@/components/common/json-ld';
 import { COUNTRIES, countryName, getCountry, type Country } from '@/lib/countries';
 import { currentYear, isYearInRange } from '@/lib/calendar/year-range';
@@ -11,6 +12,7 @@ import { getHolidayYear } from '@/lib/holidays/service';
 import { holidayName } from '@/lib/format';
 import { alternatesFor } from '@/lib/seo';
 import { INDEX_YEARS_AHEAD, INDEX_YEARS_BEHIND } from '@/lib/site';
+import { CountryTravel } from '@/components/travel/travel';
 
 // 1,000년 × 전체 국가 페이지를 빌드 시점에 만들지 않는다 → 요청 시 생성 후 ISR 캐시
 export const revalidate = 21600;
@@ -104,6 +106,10 @@ export default async function CountryYearPage({ params }: { params: Promise<Para
       </header>
 
       <CountryYearView country={country} year={year} region={region} title={title} />
+
+      <CountryTravel code={country.code} locale={locale} />
+
+      <AdUnit placement="country" />
 
       {result.coverage !== 'none' && (
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
