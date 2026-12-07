@@ -110,7 +110,8 @@
     "expected": "Projected (dashed)",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
-    "weekStart": "Week starts"
+    "weekStart": "Week starts",
+    "mainDay": "Main day"
   },
   "table": {
     "title": "Holidays in {year}",

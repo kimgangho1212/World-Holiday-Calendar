@@ -47,11 +47,12 @@ export function HolidayTable({ holidays, longBreaks, showObservancesDefault = fa
             const b = h.isDayOff ? breakOf(h.date!) : undefined;
             const wd = new Date(h.date! + 'T12:00:00Z').getUTCDay();
             return (
-              <TR key={h.id} className={cn(h.isWorkdayOverride && 'bg-workday-bg/40')}>
+              <TR key={h.id} className={cn(h.isWorkdayOverride && 'bg-workday-bg/40', h.isMainDay && 'bg-holiday-bg/50 font-semibold')}>
                 <TD className="whitespace-nowrap font-medium tabular-nums">{formatDate(locale, h.date!, { month: 'short', day: 'numeric' })}</TD>
                 <TD className={cn('whitespace-nowrap', wd === 0 ? 'text-sunday' : wd === 6 ? 'text-saturday' : '')}>{formatWeekday(locale, h.date!)}</TD>
                 <TD>
                   <button onClick={() => setSelected(h)} className="text-start font-medium hover:underline">{holidayName(h, locale)}</button>
+                  {h.isMainDay && <span className="ms-1.5 rounded bg-holiday px-1.5 py-0.5 text-[11px] font-semibold text-white">{t('calendar.mainDay')}</span>}
                   {!h.isNational && h.subdivisions && <span className="ms-1 text-xs text-muted-foreground">({h.subdivisions.slice(0, 3).join(', ')}{h.subdivisions.length > 3 ? '…' : ''})</span>}
                 </TD>
                 <TD className="hidden text-muted-foreground md:table-cell">{h.nameEn}</TD>

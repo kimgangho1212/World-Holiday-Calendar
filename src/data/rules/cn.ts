@@ -13,9 +13,16 @@ export const CN_RULES: CountryRuleSet = {
   sources: {
     [LAW]: { name: '全国年节及纪念日放假办法 (中国政府网)', url: 'https://www.gov.cn/zhengce/', type: 'government' },
   },
+  periodName: (base) => ({
+    local: `${base.local}假期`, en: `${base.en} holiday`,
+    ...(base.ko ? { ko: `${base.ko} 연휴` } : {}),
+    ...(base['zh-CN'] ? { 'zh-CN': `${base['zh-CN']}假期` } : {}),
+    ...(base['zh-TW'] ? { 'zh-TW': `${base['zh-TW']}假期` } : {}),
+  }),
   rules: [
     { id: 'cn-new-year', countryCode: 'CN', names: { local: '元旦', en: "New Year's Day", ko: '원단(신정)', 'zh-CN': '元旦', 'zh-TW': '元旦' }, type: 'public', dayOff: true, calc: { type: 'fixed', month: 1, day: 1 }, ruleVersion: '2026.11', sourceId: LAW },
-    { id: 'cn-spring-festival', countryCode: 'CN', names: { local: '春节', en: 'Spring Festival', ko: '춘절', 'zh-CN': '春节', 'zh-TW': '春節' }, type: 'public', dayOff: true, calc: { type: 'lunar', calendar: 'chinese', month: 1, day: 1, offsets: [-1, 0, 1, 2] }, effectiveFrom: 2025, ruleVersion: '2026.11', sourceId: LAW,
+    { id: 'cn-spring-festival', countryCode: 'CN', names: { local: '春节', en: 'Spring Festival', ko: '춘절', 'zh-CN': '春节', 'zh-TW': '春節' }, type: 'public', dayOff: true, calc: { type: 'lunar', calendar: 'chinese', month: 1, day: 1, offsets: [-1, 0, 1, 2] }, effectiveFrom: 2025,
+      offsetNames: { [-1]: { local: '除夕', en: "Chinese New Year's Eve", ko: '제야(춘절 전날)', 'zh-CN': '除夕', 'zh-TW': '除夕' } }, ruleVersion: '2026.11', sourceId: LAW,
       detail: { origin: '농력 정월 초하루', meaning: '중국 최대 명절', scope: '법정 휴일 4일(除夕~初三). 실제 연휴는 국무원 발표로 확정', law: '全国年节及纪念日放假办法 第二条' } },
     { id: 'cn-qingming', countryCode: 'CN', names: { local: '清明节', en: 'Qingming Festival', ko: '청명절', 'zh-CN': '清明节', 'zh-TW': '清明節' }, type: 'public', dayOff: true, calc: { type: 'solar-term', term: 'qingming' }, ruleVersion: '2026.11', sourceId: LAW },
     { id: 'cn-labour-day', countryCode: 'CN', names: { local: '劳动节', en: 'Labour Day', ko: '노동절', 'zh-CN': '劳动节', 'zh-TW': '勞動節' }, type: 'public', dayOff: true, calc: { type: 'fixed', month: 5, day: 1, span: 2 }, effectiveFrom: 2025, ruleVersion: '2026.11', sourceId: LAW },

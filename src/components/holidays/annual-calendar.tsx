@@ -90,6 +90,7 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
                       >
                         <span className={cn(s.text, d === today && 'font-bold')}>{Number(d.slice(8))}</span>
                         {s.marker && <span className="absolute end-0.5 top-0 text-[9px] leading-none">{s.marker}</span>}
+                        {s.main && <span aria-hidden className="absolute end-0.5 top-0.5 size-1.5 rounded-full bg-white" />}
                         {large && list.length > 0 && (
                           <span className="mt-0.5 line-clamp-2 w-full text-start text-[11px] leading-tight">{label}</span>
                         )}
@@ -107,7 +108,8 @@ export function AnnualCalendar({ year, holidays, weekend, today, weekStartsOn = 
               <li key={h.id}>
                 <button type="button" onClick={() => setSelected(h)} className="flex w-full gap-1 text-start hover:underline">
                   <span className="w-10 shrink-0 tabular-nums text-muted-foreground">{formatDate(locale, h.date!, { day: 'numeric' })}</span>
-                  <span className={cn('truncate', h.isWorkdayOverride ? 'text-workday' : h.isDayOff ? 'text-holiday' : 'text-observance')}>{holidayName(h, locale)}</span>
+                  <span className={cn('truncate', h.isWorkdayOverride ? 'text-workday' : h.isDayOff ? 'text-holiday' : 'text-observance', h.isMainDay && 'font-bold')}>{holidayName(h, locale)}</span>
+                  {h.isMainDay && <span className="shrink-0 rounded bg-holiday px-1 text-[10px] font-semibold leading-4 text-white">{t('mainDay')}</span>}
                 </button>
               </li>
             ))}
@@ -166,6 +168,7 @@ export function Legend() {
     ['', t('weekday')],
     ['text-saturday', t('saturday')],
     ['text-sunday', t('sunday')],
+    ['bg-holiday text-white font-bold', t('mainDay')],
     ['bg-holiday-bg text-holiday', t('publicHoliday')],
     ['bg-substitute-bg text-substitute', t('substitute')],
     ['bg-temporary-bg text-temporary', t('temporary')],

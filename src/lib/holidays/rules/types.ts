@@ -44,6 +44,8 @@ export interface HolidayRuleDef {
   sourceId: string;
   detail?: HolidayDetail;
   note?: string;
+  /** 연휴에서 당일 기준 며칠 떨어진 날의 특별 명칭 (예: 춘절 -1 → 除夕) */
+  offsetNames?: Record<number, RuleNames>;
 }
 
 export interface CountryRuleSet {
@@ -53,6 +55,8 @@ export interface CountryRuleSet {
   rules: HolidayRuleDef[];
   /** 대체공휴일 명칭 */
   substituteName?: (base: RuleNames) => RuleNames;
+  /** 여러 날 연휴에서 당일이 아닌 날의 명칭 (예: 설날 → 설날 연휴) */
+  periodName?: (base: RuleNames) => RuleNames;
   /** 미래 연도에 공식 발표가 필요한 항목 안내 */
   unconfirmedNotes?: { names: RuleNames; note: string }[];
 }
